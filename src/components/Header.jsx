@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { APP99_LINK, CARDAPIO_PDF, IFOOD_LINK } from '../constants/contact'
+import { registrarConversao } from '../utils/conversao'
 import './Header.css'
 
 const LOGO = '/images/brand/logo-creme.png'
@@ -50,10 +51,22 @@ export default function Header({ onCardapioNatal, onPedir }) {
           <a href="#loja" className="nav-link" onClick={close}>
             Loja
           </a>
-          <a href={IFOOD_LINK} target="_blank" rel="noopener noreferrer" className="nav-link" onClick={close}>
+          <a
+            href={IFOOD_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="nav-link"
+            onClick={() => { registrarConversao(); close() }}
+          >
             iFood
           </a>
-          <a href={APP99_LINK} target="_blank" rel="noopener noreferrer" className="nav-link" onClick={close}>
+          <a
+            href={APP99_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="nav-link"
+            onClick={() => { registrarConversao(); close() }}
+          >
             99Food
           </a>
           <a href="#contato" className="nav-link" onClick={close}>

@@ -8,6 +8,28 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
     </script>
+
+    <!-- Google Ads: etiqueta da conta e acompanhamento de conversoes.
+         A funcao gtag_report_conversion e' chamada nos cliques de pedido e
+         contato (src/utils/conversao.js), porque o site e' de pagina unica e
+         nao tem uma pagina de "obrigado pelo pedido" para marcar a conversao. -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18482624924"></script>
+    <script>
+      gtag('config', 'AW-18482624924');
+
+      function gtag_report_conversion(url) {
+        var callback = function () {
+          if (typeof(url) != 'undefined') {
+            window.location = url;
+          }
+        };
+        gtag('event', 'conversion', {
+          'send_to': 'AW-18482624924/2IYwCN7i9sMdEJzzme1E',
+          'event_callback': callback
+        });
+        return false;
+      }
+    </script>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

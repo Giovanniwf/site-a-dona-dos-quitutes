@@ -11,6 +11,7 @@ import {
   WHATSAPP_LINK,
   WHATSAPP_NUMBER,
 } from '../constants/contact'
+import { registrarConversao } from '../utils/conversao'
 import './Footer.css'
 
 export default function Footer({ onCardapioNatal }) {
@@ -41,13 +42,13 @@ export default function Footer({ onCardapioNatal }) {
             Cardápio de Natal
           </button>
           <a href="#contato">Contato</a>
-          <a href={IFOOD_LINK} target="_blank" rel="noopener noreferrer">iFood</a>
-          <a href={APP99_LINK} target="_blank" rel="noopener noreferrer">99Food</a>
+          <a href={IFOOD_LINK} target="_blank" rel="noopener noreferrer" onClick={registrarConversao}>iFood</a>
+          <a href={APP99_LINK} target="_blank" rel="noopener noreferrer" onClick={registrarConversao}>99Food</a>
         </nav>
 
         <div className="footer-col">
           <h4 className="footer-col-titulo">Contato</h4>
-          <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">{WHATSAPP_NUMBER}</a>
+          <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" onClick={registrarConversao}>{WHATSAPP_NUMBER}</a>
           <a href={INSTAGRAM_LINK} target="_blank" rel="noopener noreferrer">{INSTAGRAM_HANDLE}</a>
 
           <address className="footer-endereco">

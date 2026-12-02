@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useInView } from '../hooks/useInView'
+import { registrarConversao } from '../utils/conversao'
 import InstagramFeed from '../components/InstagramFeed'
 import Covabra from '../components/Covabra'
 import {
@@ -376,6 +377,7 @@ export default function Home({ onCardapioNatal, onPedir }) {
               href={WHATSAPP_LINK}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={registrarConversao}
             >
               <span className="contato-icone">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

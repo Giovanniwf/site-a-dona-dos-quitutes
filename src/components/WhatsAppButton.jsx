@@ -1,4 +1,5 @@
 import { WHATSAPP_LINK } from '../constants/contact'
+import { registrarConversao } from '../utils/conversao'
 import './WhatsAppButton.css'
 
 export default function WhatsAppButton() {
@@ -9,6 +10,7 @@ export default function WhatsAppButton() {
       rel="noopener noreferrer"
       className="whatsapp-float"
       aria-label="Falar no WhatsApp"
+      onClick={registrarConversao}
     >
       <span className="whatsapp-float-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="currentColor">

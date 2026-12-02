@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { CARDAPIO_NATAL_PAGINAS, CARDAPIO_NATAL_PDF } from '../constants/natal'
 import { WHATSAPP_LINK } from '../constants/contact'
+import { registrarConversao } from '../utils/conversao'
 import './CardapioNatalModal.css'
 
 const PEDIDO_WHATSAPP = `${WHATSAPP_LINK}?text=${encodeURIComponent('Olá! Quero encomendar os quitutes de Natal.')}`
@@ -87,7 +88,13 @@ export default function CardapioNatalModal({ aberto, onFechar }) {
         </div>
 
         <footer className="natal-modal-rodape">
-          <a href={PEDIDO_WHATSAPP} target="_blank" rel="noopener noreferrer" className="btn btn--natal">
+          <a
+            href={PEDIDO_WHATSAPP}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn--natal"
+            onClick={registrarConversao}
+          >
             Fazer pedido no WhatsApp
           </a>
           <a href={CARDAPIO_NATAL_PDF} download className="natal-baixar">

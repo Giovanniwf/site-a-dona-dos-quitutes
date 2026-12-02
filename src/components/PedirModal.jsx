@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { APP99_LINK, IFOOD_LINK } from '../constants/contact'
+import { registrarConversao } from '../utils/conversao'
 import './PedirModal.css'
 
 /**
@@ -77,7 +78,7 @@ export default function PedirModal({ aberto, onFechar }) {
               target="_blank"
               rel="noopener noreferrer"
               className={`pedir-opcao ${app.classe}`}
-              onClick={onFechar}
+              onClick={() => { registrarConversao(); onFechar() }}
             >
               <span className="pedir-opcao-nome">{app.nome}</span>
               <span className="pedir-opcao-desc">{app.desc}</span>
